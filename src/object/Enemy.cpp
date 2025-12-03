@@ -43,31 +43,6 @@ void Enemy::Draw()
 
 void Enemy::ApplyRotationToPlayer()
 {
-	//Scene* scene = GetScene();
-
-	//GameObject* player = scene->GetGameObject<Player>();
-	////GameObject* player;
-
-	//// プレイヤーのベクトルを取得
-	//XMVECTOR playerPosVec = player->GetTransform().GetPosition().ToXMVECTOR();
-	//// 自分のベクトルを取得
-	//XMVECTOR posVec = m_Transform.GetPosition().ToXMVECTOR();
-
-	//// プレイヤーの方向を向くマトリクスを取得
-	//XMVECTOR forwardVec = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
-	//XMVECTOR upVec = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
-	//XMMATRIX matrix = XMMatrixLookAtLH(posVec, playerPosVec, upVec);
-
-	//XMVECTOR rotation = GetTransform().GetRotationEuler().ToXMVECTOR();
-
-	//XMVECTOR newRotation = XMVector3TransformNormal(rotation, matrix);
-
-	//m_Transform.SetRotationEuler(Vector3(
-	//	XMVectorGetX(newRotation),
-	//	XMVectorGetY(newRotation),
-	//	XMVectorGetZ(newRotation)
-	//));
-
 	// シーンを取得
 	Scene* scene = GetScene();
 
@@ -78,6 +53,7 @@ void Enemy::ApplyRotationToPlayer()
 
 	// プレイヤーの座標を取得
 	Vector3 playerPos = player->GetTransform().GetPosition();
+
 	// 自分自身の座標を取得
 	Vector3 myPos = GetTransform().GetPosition();
 
@@ -89,11 +65,6 @@ void Enemy::ApplyRotationToPlayer()
 	// atan2(x, z) は (0,0,1) を基準とした角度をラジアンで返す
 	float angleY = atan2(dx, dz);
 
-	// 必要に応じてラジアンを度数法(Degree)に変換
-	// m_Transformがラジアンを受け取るか度数を受け取るかによります
-	// float angleYDeg = XMConvertToDegrees(angleY);
-
-	// 4. 回転の適用
-	// X軸(Pitch)とZ軸(Roll)は0にして、Y軸だけ回す
+	// 回転の適用
 	m_Transform.SetRotationEuler(Vector3(0.0f, angleY, 0.0f));
 }
