@@ -1,11 +1,14 @@
 #pragma once
+#include "object/Field.h"
 #include "object/GameObject.h"
 #include <list>
 
 class Scene
 {
 public:
-	Scene() = default;
+	Scene() {
+		m_Field = new Field();
+	}
 	virtual ~Scene()
 	{
 		Finalize();
@@ -27,6 +30,7 @@ public:
 		{
 			gameObject->Draw();
 		}
+		m_Field->Draw();
 	}
 	virtual void Finalize()
 	{
@@ -64,4 +68,5 @@ public:
 protected:
 	std::list<GameObject *> m_GameObjects;
 	class Camera* m_CurrentCamera{};
+	Field* m_Field;;
 };

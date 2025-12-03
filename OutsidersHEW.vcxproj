@@ -143,6 +143,8 @@
   <ItemGroup>
     <ClCompile Include="src\core\debug_ostream.cpp" />
     <ClCompile Include="src\object\Camera.cpp" />
+    <ClCompile Include="src\object\Block.cpp" />
+    <ClCompile Include="src\object\Field.cpp" />
     <ClCompile Include="src\object\GameObject.cpp" />
     <ClCompile Include="src\render\DirectX.cpp" />
     <ClCompile Include="src\Game.cpp" />
@@ -237,6 +239,8 @@
     <ClInclude Include="extern\assimp\ZipArchiveIOSystem.h" />
     <ClInclude Include="src\object\Camera.h" />
     <ClInclude Include="src\core\debug_ostream.h" />
+    <ClInclude Include="src\object\Block.h" />
+    <ClInclude Include="src\object\Field.h" />
     <ClInclude Include="src\render\DirectX.h" />
     <ClInclude Include="extern\DirectXTex.h" />
     <ClInclude Include="src\Game.h" />
